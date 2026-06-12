@@ -1,0 +1,56 @@
+#.dockerignore
+
+#Entornos virtuales
+venv/
+env/
+ENV/
+.venv/
+
+#Archivos de python
+__pychache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+#Base de datos local
+*.db
+*.sqlite3
+*.sqlite
+
+#Variables de entorno
+.env
+.env.local
+.env.production
+
+#Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+#Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+#Datos locales
+recursos/__pycache__/
+scripts/__pycache__/
+
+#Archivos temporales
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db

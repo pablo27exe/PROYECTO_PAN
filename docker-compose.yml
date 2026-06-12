@@ -1,0 +1,38 @@
+# docker-compose.yml
+# Compatible con Docker Compose v5
+
+services:
+  db:
+    image: postgres:15
+    container_name: nutricion_db
+    environment:
+      POSTGRES_DB: PAN_db
+      POSTGRES_USER: django_user
+      POSTGRES_PASSWORD: django_password123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nutricion_web
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      DB_NAME: PAN_db
+      DB_USER: django_user
+      DB_PASSWORD: django_password123
+      DB_HOST: db
+      DB_PORT: 5432
+      DJANGO_DEBUG: "True"
+
+volumes:
+  postgres_data:

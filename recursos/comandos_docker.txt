@@ -1,0 +1,30 @@
+Paso 2: Verificar que Docker está instalado
+bash
+# Verificar versión de Docker
+docker --version
+
+# Verificar Docker Compose
+docker-compose --version
+Paso 3: Construir y levantar los contenedores
+bash
+# Construir la imagen (solo la primera vez o cuando cambie requirements.txt)
+docker-compose build
+
+# Levantar los contenedores en segundo plano
+docker-compose up -d
+
+# Ver los logs
+docker-compose logs -f
+
+Paso 4: Verificar que los contenedores están corriendo
+bash
+# Ver estado de los contenedores
+docker-compose ps
+Deberías ver algo como:
+
+text
+NAME            COMMAND                  STATUS          PORTS
+nutricion_db    "docker-entrypoint.s…"   Up (healthy)    0.0.0.0:5432->5432/tcp
+nutricion_web   "sh -c 'python mana…"    Up              0.0.0.0:8000->8000/tcp
+Paso 5: Probar la aplicación
+Abre tu navegador y ve a: http://localhost:8000

@@ -1,0 +1,1243 @@
+/* apps/diagnosticos/static/diagnosticos/css/chat.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    height: -webkit-fill-available;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    position: relative;
+}
+
+/*HEADER*/
+
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 10;
+    gap: 12px;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-btn img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.menu-btn:hover {
+    background: #f0f0f0;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.header-patient-name {
+    font-weight: 500;
+    font-size: 0.875rem;
+    margin-left: 10px;
+    display: none;
+    color: #136522;
+}
+
+.header-patient-name.active {
+    display: inline;
+}
+
+/*SIDEBAR*/
+
+.sidebar {
+    position: fixed;
+    left: -300px;
+    top: 0;
+    width: 300px;
+    height: 100vh;
+    height: 100dvh;
+    background: white;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.sidebar-logo-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-logo .logo-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.sidebar-logo span {
+    font-size: 20px;
+    font-weight: 700;
+    color: rgb(0, 0, 0);
+}
+
+.close-sidebar-btn {
+    background: #136522;
+    border: none;
+    color: white;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.close-sidebar-btn:hover {
+    background: #4CAF50;
+}
+
+.new-chat-btn {
+    margin: 10px;
+    padding: 10px;
+    background-color: #136522;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.2s, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.new-chat-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2), 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+.search-box {
+    margin: 15px 20px;
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 10px 10px 35px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.patient-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 20px;
+    min-height: 0;
+}
+
+.patient-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.patient-item:hover {
+    background: #f5f5f5;
+}
+
+.patient-item.active {
+    background: #e8eaf6;
+}
+
+.status {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 12px;
+}
+
+.status.online {
+    background: #4caf50;
+}
+
+.status.offline {
+    background: #9e9e9e;
+}
+
+.patient-details {
+    flex: 1;
+}
+
+.patient-details .name {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.patient-details .date {
+    font-size: 11px;
+    color: #999;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    background: white;
+    flex-shrink: 0;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    background: #ffffff;
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logout-btn:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    display: none;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/*MAIN CHAT AREA*/
+
+.chat-main {
+    flex: 1;
+    margin-left: 0;
+    transition: all 0.3s;
+    height: 100vh;
+    overflow-y: hidden;  
+    display: flex;
+    flex-direction: column;
+}
+
+/*WELCOME SCREEN*/
+
+.welcome-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.welcome-card {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    animation: fadeIn 0.5s ease;
+}
+
+.welcome-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.welcome-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.welcome-card h2 {
+    font-size: 32px;
+    color: rgb(0, 0, 0);
+    margin: 0;
+    font-weight: 600;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*FORMULARIOS (paciente y mensajes)*/
+
+.patient-name-form {
+    display: flex;
+    gap: 12px;
+    background: white;
+    padding: 8px;
+    border-radius: 60px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    align-items: center;
+}
+
+.patient-input {
+    flex: 1;
+    padding: 18px 20px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    outline: none;
+    color: #000000;
+    transition: all 0.3s;
+    background: transparent;
+}
+
+.patient-input::placeholder {
+    color: #999;
+}
+
+.start-btn {
+    width: 50px;
+    height: 50px;
+    background-color: #136522;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 0;
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+    background-color: #4CAF50;
+}
+
+.start-btn i {
+    margin: 0;
+}
+
+/*CHAT INPUT AREA (conversación activa)*/
+
+.chat-input-area {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: transparent;
+    padding: 20px;
+    z-index: 100;
+}
+
+.chat-input-area .patient-name-form {
+    max-width: 100%;
+    margin: 0 auto;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 24px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.chat-input-area .patient-input2 {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    outline: none;
+    color: #000000;
+    background: #ffffff;
+    font-family: 'Inter', sans-serif;
+    height: 60px;
+    vertical-align: top;
+}
+
+.chat-input-area .patient-input2::placeholder {
+    color: #999;
+    font-weight: 400;
+    position: relative;
+    top: -8px;
+}
+
+.chat-input-area .start-btn {
+    width: 52px;
+    height: 52px;
+    background-color: #136522;
+    flex-shrink: 0;
+}
+
+/*MENSAJES Y CONVERSACIÓN*/
+
+.messages-container {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    padding: 20px;
+    max-height: none;
+    padding-bottom: 90px;
+}
+
+/*Para pantallas grandes, centrar el contenido */
+@media (min-width: 1025px) {
+    .messages-container {
+        align-items: center;
+        padding-bottom: 100px;
+    }
+    
+    .message-user,
+    .message-assistant {
+        width: 100%;
+        display: flex;
+    }
+    
+    .message-user {
+        justify-content: flex-end;
+    }
+    
+    .message-assistant {
+        justify-content: flex-start;
+    }
+}
+
+.message-user {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.message-user .message-bubble {
+    color: #000000;
+    background: #42c746;
+    border-radius: 20px 20px 4px 20px;
+    max-width: 75%;
+    padding: 12px 16px;
+    font-size: 0.875rem;
+    word-wrap: break-word;
+}
+
+.message-assistant {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.message-assistant .message-bubble {
+    background: white;
+    color: #000000;
+    border-radius: 20px 20px 20px 4px;
+    max-width: 75%;
+    padding: 12px 16px;
+    font-size: 0.875rem;
+    word-wrap: break-word;
+}
+
+/*TARJETA DE DIAGNÓSTICO*/
+
+.diagnosis-card {
+    background: #FFF8E1;
+    border-left: 4px solid #136522;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 8px;
+}
+
+.diagnosis-card h4 {
+    font-size: 0.75rem;
+    color: #757575;
+    margin-bottom: 8px;
+}
+
+.diagnosis-title {
+    font-weight: 600;
+    color: #212121;
+    margin-bottom: 10px;
+    font-size: 0.875rem;
+}
+
+.confidence {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+}
+
+.confidence-bar {
+    flex: 1;
+    height: 6px;
+    background: #E0E0E0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: #136522;
+    border-radius: 3px;
+}
+
+.diagnosis-description {
+    font-size: 0.75rem;
+    color: #757575;
+    margin-bottom: 12px;
+}
+
+.diagnosis-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-confirm, .btn-reject, .btn-alternative {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-confirm {
+    background: #136522;
+    color: white;
+}
+
+.btn-confirm:hover {
+    transform: scale(1.02);
+    background: #0E4D1A;
+}
+
+.btn-reject {
+    background: #F44336;
+    color: white;
+}
+
+.btn-reject:hover {
+    transform: scale(1.02);
+}
+
+.btn-alternative {
+    background: #E0E0E0;
+    color: #212121;
+}
+
+.btn-alternative:hover {
+    transform: scale(1.02);
+}
+
+/*INDICADOR DE ESCRITURA*/
+
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: white;
+    border-radius: 20px;
+    width: fit-content;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.typing-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    background: #0E4D1A;
+    border-radius: 50%;
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: 0s; }
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+.typing-text {
+    font-size: 0.75rem;
+    color: #000000;
+    margin-left: 6px;
+}
+
+@keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-8px); }
+}
+
+/*BOTÓN ELIMINAR CONVERSACIÓN*/
+
+.delete-chat-btn {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    margin-left: auto;
+}
+
+@media (min-width: 769px) {
+    .delete-chat-btn {
+        opacity: 0;
+    }
+    
+    .patient-item:hover .delete-chat-btn {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .delete-chat-btn {
+        opacity: 1;
+        color: #0E4D1A;
+        background: rgba(12, 150, 54, 0.1);
+        padding: 6px 10px;
+    }
+}
+
+.delete-chat-btn:hover {
+    color: #F44336;
+    background: rgba(244, 67, 54, 0.15);
+}
+
+/*RESPONSIVE*/
+
+@media (max-width: 768px) {
+    .sidebar.open ~ .chat-main::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 15;
+        pointer-events: none;
+    }
+    
+    .sidebar.open ~ .chat-input-area {
+        display: none !important;
+    }
+    
+    .patient-name-form {
+        flex-direction: row;
+        border-radius: 60px;
+        gap: 8px;
+        padding: 6px;
+    }
+    
+    .patient-input {
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+    
+    .start-btn {
+        width: 46px;
+        height: 46px;
+        font-size: 18px;
+    }
+    
+    .welcome-card h2 {
+        font-size: 20px;
+    }
+    
+    .welcome-logo {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .welcome-header {
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+    
+    .sidebar-footer {
+        padding: 15px 20px;
+    }
+    
+    .logout-btn {
+        padding: 12px;
+        font-size: 14px;
+        background: #ffffff;
+        color: rgb(0, 0, 0);
+        border: 1px solid #e0e0e0;
+    }
+    
+    .logout-btn i {
+        font-size: 16px;
+    }
+    
+    .messages-container {
+        padding: 15px;
+        padding-bottom: 95px;
+        margin-bottom: 0;
+    }
+    
+    .message-user .message-bubble,
+    .message-assistant .message-bubble {
+        max-width: 85%;
+        padding: 10px 14px;
+    }
+    
+    .diagnosis-actions {
+        gap: 6px;
+    }
+    
+    .btn-confirm, .btn-reject, .btn-alternative {
+        padding: 5px 10px;
+        font-size: 0.65rem;
+    }
+    
+    /* Chat input area responsive */
+    .chat-input-area {
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+    }
+    
+    .chat-input-area .patient-name-form {
+        padding: 10px 12px;
+    }
+    
+    .chat-input-area .patient-input2 {
+        padding: 12px;
+        font-size: 14px;
+        height: 50px;
+    }
+    
+    .chat-input-area .start-btn {
+        width: 46px;
+        height: 46px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar.open ~ .chat-main::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 15;
+        pointer-events: none;
+    }
+    
+    /* Ocultar input cuando sidebar está abierto en movil*/
+    .sidebar.open ~ .chat-input-area {
+        display: none !important;
+    }
+
+    .welcome-header {
+        gap: 15px;
+    }
+    
+    .patient-name-form {
+        flex-direction: row;
+    }
+    
+    .patient-input {
+        padding: 12px 14px;
+    }
+    
+    .start-btn {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .sidebar-footer {
+        padding: 12px 15px;
+    }
+    
+    .logout-btn {
+        padding: 10px;
+        font-size: 13px;
+    }
+    
+    .messages-container {
+        padding: 12px;
+        padding-bottom: 95px;
+    }
+    
+    .message-user .message-bubble,
+    .message-assistant .message-bubble {
+        max-width: 90%;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .diagnosis-card {
+        padding: 10px;
+    }
+    
+    .diagnosis-title {
+        font-size: 0.8rem;
+    }
+    
+    /* Chat input area responsive */
+    .chat-input-area {
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+    }
+    
+    .chat-input-area .patient-name-form {
+        padding: 8px 10px;
+    }
+    
+    .chat-input-area .patient-input2 {
+        padding: 10px;
+        font-size: 14px;
+        height: 45px;
+    }
+    
+    .chat-input-area .start-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 16px;
+    }
+}
+
+/*ESTILOS PARA MÓVIL*/
+
+@media (max-width: 768px) {
+    .chat-input-area {
+        display: block !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(8px);
+        padding: 12px !important;
+        z-index: 100 !important;
+    }
+    
+    .chat-input-area .patient-name-form {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        background: white !important;
+        border-radius: 50px !important;
+        padding: 6px 12px !important;
+        border: 1px solid #e0e0e0 !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+        margin: 0 !important;
+    }
+    
+    .chat-input-area .patient-input2 {
+        display: block !important;
+        flex: 1 !important;
+        width: 100% !important;
+        padding: 14px 16px !important;
+        font-size: 16px !important;
+        border: none !important;
+        background: #f5f5f5 !important;
+        border-radius: 50px !important;
+        height: 48px !important;
+        line-height: normal !important;
+        color: #000 !important;
+    }
+    
+    .chat-input-area .patient-input2::placeholder {
+        color: #999 !important;
+        font-size: 14px !important;
+        position: static !important;
+        top: auto !important;
+    }
+    
+    .chat-input-area .start-btn {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background-color: #136522 !important;
+        border-radius: 50% !important;
+        margin-left: 8px !important;
+        flex-shrink: 0 !important;
+    }
+    
+    .chat-input-area .start-btn i {
+        font-size: 18px !important;
+        margin: 0 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .chat-input-area {
+        padding: 10px !important;
+    }
+    
+    .chat-input-area .patient-name-form {
+        padding: 4px 10px !important;
+    }
+    
+    .chat-input-area .patient-input2 {
+        padding: 12px 14px !important;
+        height: 44px !important;
+        font-size: 14px !important;
+    }
+    
+    .chat-input-area .start-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+    }
+}
+
+/* Estilo para tarjetas alternativas */
+.alternativa-card {
+    border-left: 4px solid #F57C00 !important;
+    background: #FFF8E1 !important;
+}
+
+.btn-select-as-primary {
+    background: #F57C00;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.7rem;
+}
+
+.btn-select-as-primary:hover {
+    background: #E65100;
+}
+
+.btn-confirm-alternative {
+    background: #136522;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.7rem;
+}
+
+/*PANTALLAS GRANDES - CHAT CENTRADO CON MENÚ LATERAL*/
+
+@media (min-width: 1025px) {
+    /* El contenedor principal */
+    .app-container {
+        flex-direction: row;
+    }
+    
+    /* Sidebar siempre visible en pantallas grandes*/
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 280px;
+        height: 100vh;
+        z-index: 100;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        border-right: 1px solid #e0e0e0;
+        transition: none;
+    }
+    
+    /* Ocultar boton de cerrar sidebar en escritorio */
+    .close-sidebar-btn {
+        display: none;
+    }
+    
+    .sidebar-overlay {
+        display: none !important;
+    }
+    
+    /* Header - ocupa todo el ancho, pero con margen izquierdo */
+    .main-header {
+        position: fixed;
+        top: 0;
+        left: 280px;
+        right: 0;
+        width: auto;
+        height: 60px;
+        background: white;
+        z-index: 90;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        padding: 0 20px;
+    }
+    
+    /* Chat principal*/
+    .chat-main {
+        margin-left: 280px;
+        margin-top: 60px;
+        width: calc(100% - 280px);
+        height: calc(100vh - 60px);
+        overflow-y: hidden;
+    }
+    
+    /* Contenedor de mensajes centrado */
+    .messages-container {
+        max-width: 900px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px 40px;
+        padding-bottom: 100px;
+    }
+    
+    /* Burbujas con ancho limitado */
+    .message-user,
+    .message-assistant {
+        max-width: 100%;
+    }
+    
+    .message-user .message-bubble,
+    .message-assistant .message-bubble {
+        max-width: 70%;
+    }
+    
+    /* Welcome screen centrada */
+    .welcome-screen {
+        max-width: 800px;
+        margin: 0 auto;
+        width: 100%;
+        min-height: auto;
+        padding: 40px 20px;
+    }
+    
+    /* Input area centrado*/
+    .chat-input-area {
+        position: fixed;
+        bottom: 0;
+        left: 280px;
+        right: 0;
+        width: auto;
+        background: transparent;
+        padding: 20px;
+        z-index: 90;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .chat-input-area .patient-name-form {
+        width: 100% !important;
+        max-width: 800px !important;
+        margin: 0 auto !important;
+    }
+    
+    /* Botón de menú oculto en escritorio */
+    .menu-btn {
+        display: none;
+    }
+    
+    /* Nombre del paciente en header visible */
+    .header-patient-name {
+        display: inline-block;
+    }
+}
+
+/* Para pantallas anchas 4K*/
+@media (min-width: 1920px) {
+    .messages-container {
+        max-width: 1100px;
+    }
+    
+    .sidebar {
+        width: 320px;
+    }
+    
+    .main-header,
+    .chat-main,
+    .chat-input-area {
+        left: 320px;
+        width: calc(100% - 320px);
+    }
+    
+    .chat-main {
+        margin-left: 320px;
+    }
+    
+    .chat-input-area .patient-name-form {
+        max-width: 1000px;
+    }
+    
+    .message-user .message-bubble,
+    .message-assistant .message-bubble {
+        max-width: 60%;
+    }
+}
+
+/* Para pantallas medianas-grandes */
+@media (min-width: 1025px) and (max-width: 1366px) {
+    .messages-container {
+        max-width: 750px;
+    }
+    
+    .sidebar {
+        width: 260px;
+    }
+    
+    .main-header,
+    .chat-main,
+    .chat-input-area {
+        left: 260px;
+        width: calc(100% - 260px);
+    }
+    
+    .chat-main {
+        margin-left: 260px;
+    }
+    
+    .chat-input-area .patient-name-form {
+        max-width: 700px;
+    }
+}
+
+/* Mejora de espaciado en mensajes */
+.message-user {
+    margin-bottom: 16px;
+}
+
+.message-assistant {
+    margin-bottom: 16px;
+}
+
+/* Sombra suave en las burbujas del asistente */
+.message-assistant .message-bubble {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/*TARJETA DESHABILITADA*/
+
+.diagnosis-card.disabled,
+.message-assistant.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(0.2);
+}
+
+.diagnosis-card.disabled .diagnosis-actions button,
+.message-assistant.disabled .diagnosis-actions button {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+.message-assistant:last-child,
+.message-user:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    /* Aumentar padding inferior para que el input no tape los botones */
+    .messages-container {
+        padding-bottom: 120px !important;
+    }
+    
+    .message-assistant:last-child,
+    .message-user:last-child {
+        margin-bottom: 20px;
+    }
+    
+    @supports (padding-bottom: env(safe-area-inset-bottom)) {
+        .messages-container {
+            padding-bottom: calc(120px + env(safe-area-inset-bottom)) !important;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .messages-container {
+        padding-bottom: 130px !important;
+    }
+}

@@ -1,0 +1,97 @@
+<!-- apps/diagnosticos/templates/diagnosticos/chat/chat.html -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PAN Nutricional - Chat</title>
+    
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'diagnosticos/css/chat.css' %}">
+</head>
+<body class="chat-body" data-username="{{ request.user.username }}">
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="main-header">
+            <button class="menu-btn" id="menuBtn">
+                <img src="{% static 'diagnosticos/images/logo.png' %}" alt="Logo" class="logo-icon">
+            </button>
+            <span class="header-patient-name" id="headerPatientName" style="display: none;"></span>
+        </header>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo-section">
+                <div class="sidebar-logo">
+                    <img src="{% static 'diagnosticos/images/logo.png' %}" alt="Logo" class="logo-icon">
+                    <span>PanGPT</span>
+                </div>
+                <button class="close-sidebar-btn" id="closeSidebarBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <button class="new-chat-btn" id="newChatBtn">
+                <i class="fas fa-plus"></i> Nuevo chat
+            </button>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Buscar paciente..." id="searchPatient">
+            </div>
+            
+            <!-- Lista de pacientes (se llena dinámicamente desde chat.js) -->
+            <div class="patient-list" id="patientList">
+                <!-- Los pacientes se cargan aquí desde el servidor -->
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="{% url 'logout' %}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+                </a>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        
+        <main class="chat-main" id="chatMain">
+            
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-card">
+                    <div class="welcome-header">
+                        <img src="{% static 'diagnosticos/images/logo.png' %}" alt="Logo" class="welcome-logo">
+                        <h2 id="greetingMessage"></h2>
+                    </div>
+                    
+                    <div class="patient-name-form">
+                        <input type="text" id="patientName" placeholder="Ingrese el nombre del paciente" class="patient-input">
+                        <button id="startChatBtn" class="start-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="messages-container" id="messagesContainer" style="display: none;">
+            </div>
+            
+        </main>
+        
+        <div class="chat-input-area" id="chatInputArea" style="display: none;">
+            <div class="patient-name-form" style="margin: 0;">
+                <input type="text" id="messageInput" placeholder="Escribe un mensaje..." class="patient-input2">
+                <button id="sendBtn" class="start-btn">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+    </div>
+    
+    <script src="{% static 'diagnosticos/js/chat.js' %}"></script>
+</body>
+</html>

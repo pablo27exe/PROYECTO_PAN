@@ -1,0 +1,108 @@
+<!-- apps/diagnosticos/templates/diagnosticos/auth/registro.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Registro - PAN Nutricional</title>
+    
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'diagnosticos/css/style.css' %}">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-card">
+            
+            <div class="login-logo">
+                <img src="{% static 'diagnosticos/images/logo.png' %}" alt="Logo" class="logo-img" style="width: 50px; height: 50px;">
+                <h1>PanGPT</h1>
+            </div>
+            
+            <p class="login-subtitle">Crear una nueva cuenta</p>
+            
+            {% if errores %}
+                <div class="messages">
+                    {% for error in errores %}
+                        <div class="alert alert-error">
+                            <i class="fas fa-exclamation-circle"></i>
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <form method="POST" action="{% url 'registro' %}" class="login-form">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i>
+                        Nombre de usuario
+                    </label>
+                    <input type="text" 
+                           id="username" 
+                           name="username" 
+                           placeholder="usuario"
+                           value="{{ datos.username|default:'' }}"
+                           required
+                           autofocus>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i>
+                        Correo electrónico (opcional)
+                    </label>
+                    <input type="email" 
+                           id="email" 
+                           name="email" 
+                           placeholder="nutriologo@ejemplo.com"
+                           value="{{ datos.email|default:'' }}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i>
+                        Contraseña
+                    </label>
+                    <input type="password" 
+                           id="password" 
+                           name="password" 
+                           placeholder="••••••••"
+                           required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password2">
+                        <i class="fas fa-lock"></i>
+                        Confirmar contraseña
+                    </label>
+                    <input type="password" 
+                           id="password2" 
+                           name="password2" 
+                           placeholder="••••••••"
+                           required>
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-user-plus"></i>
+                    Registrarse
+                </button>
+                
+                <div class="login-links">
+                    <a href="{% url 'login' %}" class="forgot-password">
+                        <i class="fas fa-arrow-left"></i>
+                        ¿Ya tienes cuenta? Inicia sesión
+                    </a>
+                </div>
+            </form>
+            
+            <div class="login-footer">
+                <p>v1.0.0</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
